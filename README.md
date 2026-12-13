@@ -1,5 +1,9 @@
 # Duel on Huarong Road
 
+[Play the live demo](https://heros-gpt.pages.dev/) in a desktop browser with a keyboard.
+
+This is an experimental project developed by **DeepSeek superAgent** with the **GPT 6.3 Astra** model.
+
 A single-player desktop duel in a fixed woodland clearing. You control the **Jade Warden** in green. Defeat the **Crimson Marshal** in red. The performers are original fictional designs, not portrayals of the two historical people in the brief.
 
 Press **Enter** to begin. Try stepping right until the fighters are just within reach, pressing **J**, then holding **W** as the Marshal crouches to rush. The rush stays in its original lane. Step back into that lane during recovery to start a chain.
@@ -37,7 +41,7 @@ npm run test:browser
 npm run test:replay
 ```
 
-Both commands accept a different root URL after `--`. The first uses the installed Chrome and Edge channels, real-time input and two viewport sizes. The second feeds a practiced keyboard sequence through Chrome at one simulation frame per browser refresh and checks that the result, time and persisted records agree with the model. Neither needs a debug endpoint or modifies combat state. Set `CAPTURE=1` to keep stills and silent Playwright recordings in `evidence/` (install Playwright's FFmpeg component with `npx playwright install ffmpeg` if needed). See the [verification report](VERIFICATION.md) for coverage and remaining limitations.
+Both commands accept a different root URL after `--`. The first uses the installed Chrome and Edge channels, real-time input and two viewport sizes. The second feeds a practiced keyboard sequence through Chrome at one simulation frame per browser refresh and checks that the result, time and persisted records agree with the model. Neither needs a debug endpoint or modifies combat state. Set `CAPTURE=1` to keep stills and silent Playwright recordings in `evidence/` (install Playwright's FFmpeg component with `npx playwright install ffmpeg` if needed). See the [pre-release verification report](VERIFICATION.md) for test coverage and known limitations.
 
 ## Implementation and production
 
@@ -46,9 +50,9 @@ Both commands accept a different root URL after `--`. The first uses the install
 - `src/audio.ts`: an original Web Audio score, instrument synthesis, ambience, warnings and impacts. No sampled soundtrack. `src/hud.ts` and the HTML/CSS provide overlays, tracking and storage fallback.
 - [Separate production archive](delivery/huarong-production.zip): masters, scale check, original moving plates, numbered sheets, generation credits, frame selections and Python processing scripts. The opening strike and broad swing are sourced from video. Several other actions use retimed frames and additional keyed poses rather than distinct videos. Runtime license notices for Cinzel, Source Sans 3 and Phaser ship in `public/licenses/`.
 
-## Preview only
+## Previews and live releases
 
-The `heros-gpt` Cloudflare Pages project uses direct uploads, no Git integration and a separate `live` production branch. Its reserved Live address is `https://heros-gpt.pages.dev/`. A preview is **not** a Live release. Never promote or publish without an explicit owner instruction and a checksum match to the reviewed build.
+The `heros-gpt` Cloudflare Pages project uses direct uploads with no Git integration. Previews never go live automatically. Publish to the `live` production branch only with explicit owner authorization and a checksum match to the reviewed build.
 
 For an authorized revision use `npm run verify:preview` with an authenticated Wrangler account, Chrome, Edge and port 4173 available. It tests, builds, serves and exercises the game locally before uploading the validated snapshot to `huarong-preview`. It checks project settings, requires the deployment to be a preview, compares production state, checks every remote file against the snapshot, and runs the browser exchange and retry suite at the version-specific URL. It does not enable auto-promotion. A failure leaves `dist/` available for diagnosis. Inspect existing deployments before retrying an interrupted upload. To check only the local manifest and project settings without uploading:
 
