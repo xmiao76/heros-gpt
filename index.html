@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duel on Huarong Road</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="arena" aria-label="Duel on Huarong Road">
+    <div id="stage"></div>
+    <div id="loading" role="status">Entering Huarong Road…</div>
+    <div id="hud" data-mode="loading">
+      <header>
+        <section id="jade" class="side">
+          <div class="portrait"><img src="/jade-face.webp" alt=""></div>
+          <h2>Jade Warden</h2><span class="hp"></span>
+          <div class="track"><div class="trail"></div><div class="health"></div></div>
+          <small id="combo">Combo &nbsp; 0</small>
+        </section>
+        <time id="clock">00:00</time>
+        <section id="red" class="side">
+          <div class="portrait"><img src="/red-face.webp" alt=""></div>
+          <h2>Crimson Marshal</h2><span class="hp"></span>
+          <div class="track"><div class="trail"></div><div class="health"></div><i></i><i></i></div>
+          <small id="phase">Phase I</small>
+        </section>
+      </header>
+      <div id="overlay">
+        <div id="card">
+          <h1 id="title">Duel <em>on</em> Huarong Road</h1>
+          <div id="summary"></div>
+          <div id="records"></div>
+          <div class="prompt" id="prompt" role="status">Press Enter to fight</div>
+          <div id="guide">
+            <span><kbd>WASD</kbd> / <kbd>↑←↓→</kbd> Move</span>
+            <span><kbd>J</kbd> Strike</span><span><kbd>K</kbd> Jump</span>
+            <span><kbd>J</kbd> + <kbd>K</kbd> Dragon Burst</span>
+            <span>Double-tap <kbd>←</kbd> / <kbd>→</kbd> Dash</span>
+          </div>
+          <div id="extra">Chain four hits with J · J during a dash to rush · J in the air to kick<br>Dragon Burst costs 5 HP on hit · Step up or down to dodge</div>
+        </div>
+      </div>
+      <footer><span id="pause"><kbd>P</kbd> Pause</span><span><kbd>M</kbd> <span id="sound">Sound on</span></span></footer>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

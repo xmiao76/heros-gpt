@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Preserve byte-identical public resources across Windows and Unix checkouts.
+public/**/*.txt text eol=lf
+public/*.json text eol=lf
+*.webp binary
+*.jpg binary
+*.zip binary
+*.mp4 binary
